@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Folder-scoped reindex.** `tbmail reindex --folder NAME` and the `reindex` tool's
+  `folder` argument refresh one folder; no other folder is parsed or changed.
+
 ## 0.5.0 — 2026-11-26
 
 Focused on first-run experience and safer, leaner agent defaults.
