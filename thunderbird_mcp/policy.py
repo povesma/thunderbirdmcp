@@ -21,7 +21,8 @@ from urllib.parse import unquote, urlsplit
 from mcp.server.fastmcp import FastMCP
 
 
-CAPABILITIES = frozenset({"read", "draft", "mail-write", "send", "file-write", "index", "configure"})
+CAPABILITIES = frozenset({"read", "draft", "mail-write", "send", "file-write", "index", "configure",
+                          "calendar-write"})
 PROFILES = {
     # Indexing only refreshes the local search database, never mail itself.
     "read-only": frozenset({"read", "index"}),
@@ -47,6 +48,9 @@ TOOL_CAPABILITIES = {
     "provider_search": "read", "provider_labels": "read", "provider_update_labels": "mail-write",
     "save_draft_to_provider": "draft", "send_draft_via_provider": "send",
     "oauth_setup_guide": "read", "ocr_status": "read",
+    **dict.fromkeys(("list_calendars", "list_events", "get_event", "get_invitation"), "read"),
+    "draft_invitation_reply": "draft",
+    "create_event": "calendar-write",
 }
 
 
@@ -76,6 +80,10 @@ TOOLSETS = {
     "provider": frozenset({
         "provider_search", "provider_labels", "provider_update_labels",
         "save_draft_to_provider", "send_draft_via_provider",
+    }),
+    "calendar": frozenset({
+        "list_calendars", "list_events", "get_event",
+        "get_invitation", "draft_invitation_reply", "create_event",
     }),
     "admin": frozenset({
         "list_identities", "authentication_evidence",
